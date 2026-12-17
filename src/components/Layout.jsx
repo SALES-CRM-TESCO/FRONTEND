@@ -62,7 +62,6 @@ function Shell({ children }) {
       ]
     : [
         { to: '/', icon: LayoutDashboard, label: 'Dashboard', end: true },
-        { to: '/handovers', icon: FileStack, label: 'Handovers', end: true },
         { to: '/design-requests', icon: PenTool, label: 'Design Requests' },
         { to: '/notifications', icon: Bell, label: 'Alerts' },
       ];
