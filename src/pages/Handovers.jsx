@@ -17,7 +17,7 @@ export default function Handovers() {
     <div>
       <div className="page-head">
         <div><h2>Handovers</h2><div className="muted">{isHead ? 'All handover forms' : 'Your handover forms'}</div></div>
-        <Link className="btn primary" to="/handovers/new"><Plus size={18} /> New Handover</Link>
+        {isHead && <Link className="btn primary" to="/handovers/new"><Plus size={18} /> New Handover</Link>}
       </div>
 
       <div className="ho-toolbar">
@@ -28,7 +28,7 @@ export default function Handovers() {
       </div>
 
       {loading && !data ? <Loader /> : error ? <ErrorBox error={error} /> : list.length === 0 ? (
-        <Empty icon={FileStack} title="No handovers found"><Link className="btn primary mt" to="/handovers/new">Create a handover</Link></Empty>
+        <Empty icon={FileStack} title="No handovers found">{isHead ? <Link className="btn primary mt" to="/handovers/new">Create a handover</Link> : null}</Empty>
       ) : (
         <div className="table-wrap">
           <table className="table responsive">

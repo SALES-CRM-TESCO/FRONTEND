@@ -5,6 +5,7 @@ import { useLiveApi as useApi } from '../hooks.js';
 import { api, attachmentUrl, fileKB, fmtDate, fmtDateTime, inr } from '../api.js';
 import { downloadHandoverUpdatesPdf } from '../pdf.js';
 import { Badge, Loader, ErrorBox } from '../components/ui.jsx';
+import { useAuth } from '../auth.jsx';
 
 const EDITABLE = ['Draft', 'Changes Requested'];
 const CORRECTABLE = ['Submitted', 'Under Review']; // already with Execution, but Sales may still correct details
@@ -13,6 +14,7 @@ const YN = ({ v }) => <span>{v || '—'}</span>;
 
 export default function HandoverDetail() {
   const { id } = useParams();
+  const { isHead } = useAuth();
   const nav = useNavigate();
   const { data, error, loading, reload } = useApi(`/handovers/${id}`);
   const [comment, setComment] = useState('');
@@ -42,9 +44,9 @@ export default function HandoverDetail() {
           <div className="muted">{sc.typeOfProject || d.projectLocation || 'Untitled project'} · {d.clientName || 'No client'}</div>
         </div>
         <div className="row-actions">
-          {editable && <Link className="btn" to={`/handovers/${id}/edit`}><Pencil size={15} /> Edit</Link>}
-          {editable && <button className="btn primary" disabled={busy} onClick={submit}><Send size={15} /> {h.status === 'Changes Requested' ? 'Resubmit' : 'Submit to Execution'}</button>}
-          {correctable && <Link className="btn" to={`/handovers/${id}/edit`}><Pencil size={15} /> Correct Details</Link>}
+          {isHead && editable && <Link className="btn" to={`/handovers/${id}/edit`}><Pencil size={15} /> Edit</Link>}
+          {isHead && editable && <button className="btn primary" disabled={busy} onClick={submit}><Send size={15} /> {h.status === 'Changes Requested' ? 'Resubmit' : 'Submit to Execution'}</button>}
+          {isHead && correctable && <Link className="btn" to={`/handovers/${id}/edit`}><Pencil size={15} /> Correct Details</Link>}
           {h.status === 'Draft' && <button className="btn ghost danger" disabled={busy} onClick={del}><Trash2 size={15} /> Delete</button>}
         </div>
       </div>

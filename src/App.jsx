@@ -20,8 +20,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/handovers" element={<Handovers />} />
-        <Route path="/handovers/new" element={<HandoverForm />} />
-        <Route path="/handovers/:id/edit" element={<HandoverForm />} />
+        {isHead && <Route path="/handovers/new" element={<HandoverForm />} />}
+        {isHead && <Route path="/handovers/:id/edit" element={<HandoverForm />} />}
         <Route path="/handovers/:id" element={<HandoverDetail />} />
         {isHead && <Route path="/team" element={<Team />} />}
         <Route path="/design-requests" element={<DesignRequests />} />

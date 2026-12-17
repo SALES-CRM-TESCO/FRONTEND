@@ -25,7 +25,7 @@ export default function Dashboard() {
     <div>
       <div className="page-head">
         <div><h2>Dashboard</h2><div className="muted">{isHead ? 'All project handovers' : 'Your project handovers'}</div></div>
-        <Link className="btn primary" to="/handovers/new"><Plus size={18} /> New Handover</Link>
+        {isHead && <Link className="btn primary" to="/handovers/new"><Plus size={18} /> New Handover</Link>}
       </div>
 
       <div className="dcards">
@@ -38,7 +38,7 @@ export default function Dashboard() {
       <section className="panel">
         <div className="panel-head"><h3>Recent Handovers</h3><Link to="/handovers" className="link">View all</Link></div>
         {recent.length === 0 ? (
-          <Empty icon={FileStack} title="No handovers yet"><Link className="btn primary mt" to="/handovers/new">Create your first handover</Link></Empty>
+          <Empty icon={FileStack} title="No handovers yet">{isHead ? <Link className="btn primary mt" to="/handovers/new">Create your first handover</Link> : null}</Empty>
         ) : (
           <div className="table-wrap">
             <table className="table responsive">
